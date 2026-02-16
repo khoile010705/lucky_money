@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lì Xì May Mắn 🧧 Lucky Money Draw</title>
+    <meta name="description"
+        content="Draw a lucky red envelope and see how much lucky money you win! Vietnamese Tết-themed lucky draw.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Noto Serif', serif;
+            background: linear-gradient(135deg, #8B0000 0%, #c0392b 40%, #e74c3c 70%, #ff6b6b 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ===== BACKGROUND DECORATIONS ===== */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(255, 215, 0, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 80%, rgba(255, 215, 0, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Floating lanterns */
+        .lantern {
+            position: fixed;
+            font-size: 2.5rem;
+            opacity: 0.25;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .lantern:nth-child(1) {
+            top: 5%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .lantern:nth-child(2) {
+            top: 8%;
+            right: 8%;
+            animation-delay: 1.5s;
+            font-size: 2rem;
+        }
+
+        .lantern:nth-child(3) {
+            bottom: 15%;
+            left: 10%;
+            animation-delay: 3s;
+            font-size: 1.8rem;
+        }
+
+        .lantern:nth-child(4) {
+            bottom: 10%;
+            right: 5%;
+            animation-delay: 0.8s;
+        }
+
+        .lantern:nth-child(5) {
+            top: 30%;
+            left: 2%;
+            animation-delay: 2s;
+            font-size: 1.5rem;
+        }
+
+        .lantern:nth-child(6) {
+            top: 25%;
+            right: 3%;
+            animation-delay: 4s;
+            font-size: 1.5rem;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-3deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(3deg);
+            }
+        }
+
+        /* Cherry blossom petals */
+        .petal {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle, #ffb7c5 0%, #ff69b4 100%);
+            border-radius: 50% 0 50% 0;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 0;
+            animation: petalFall linear infinite;
+        }
+
+        .petal:nth-child(7) {
+            left: 10%;
+            animation-duration: 8s;
+            animation-delay: 0s;
+        }
+
+        .petal:nth-child(8) {
+            left: 25%;
+            animation-duration: 10s;
+            animation-delay: 2s;
+            width: 8px;
+            height: 8px;
+        }
+
+        .petal:nth-child(9) {
+            left: 45%;
+            animation-duration: 9s;
+            animation-delay: 4s;
+        }
+
+        .petal:nth-child(10) {
+            left: 65%;
+            animation-duration: 11s;
+            animation-delay: 1s;
+            width: 10px;
+            height: 10px;
+        }
+
+        .petal:nth-child(11) {
+            left: 80%;
+            animation-duration: 7s;
+            animation-delay: 3s;
+        }
+
+        .petal:nth-child(12) {
+            left: 55%;
+            animation-duration: 12s;
+            animation-delay: 5s;
+            width: 9px;
+            height: 9px;
+        }
+
+        .petal:nth-child(13) {
+            left: 35%;
+            animation-duration: 8.5s;
+            animation-delay: 6s;
+        }
+
+        .petal:nth-child(14) {
+            left: 90%;
+            animation-duration: 9.5s;
+            animation-delay: 1.5s;
+            width: 7px;
+            height: 7px;
+        }
+
+        @keyframes petalFall {
+            0% {
+                top: -5%;
+                opacity: 0;
+                transform: rotate(0deg) translateX(0);
+            }
+
+            10% {
+                opacity: 0.6;
+            }
+
+            90% {
+                opacity: 0.4;
+            }
+
+            100% {
+                top: 105%;
+                opacity: 0;
+                transform: rotate(360deg) translateX(80px);
+            }
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* ===== TITLE ===== */
+        .title {
+            color: #FFD700;
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2rem;
+            text-shadow:
+                0 0 20px rgba(255, 215, 0, 0.5),
+                0 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 8px;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        .subtitle {
+            color: #ffeeba;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            opacity: 0.9;
+        }
+
+        @keyframes titleGlow {
+
+            0%,
+            100% {
+                text-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3);
+            }
+
+            50% {
+                text-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        /* ===== INSTRUCTION ===== */
+        .instruction {
+            color: #fff;
+            font-size: 1.15rem;
+            margin-bottom: 35px;
+            opacity: 0.95;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            transition: opacity 0.5s;
+        }
+
+        .instruction.hidden {
+            opacity: 0;
+        }
+
+        /* ===== ENVELOPES ===== */
+        .envelopes {
+            display: flex;
+            gap: 35px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .envelope-wrapper {
+            perspective: 800px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .envelope-wrapper:hover:not(.disabled):not(.flipped) {
+            transform: scale(1.08);
+        }
+
+        .envelope-wrapper:hover:not(.disabled):not(.flipped) .envelope {
+            animation: wobble 0.5s ease-in-out;
+        }
+
+        .envelope-wrapper.disabled {
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .envelope-wrapper.dimmed {
+            opacity: 0.35;
+            transform: scale(0.9);
+            filter: grayscale(0.5);
+            transition: all 0.8s ease;
+        }
+
+        @keyframes wobble {
+
+            0%,
+            100% {
+                transform: rotate(0);
+            }
+
+            25% {
+                transform: rotate(-4deg);
+            }
+
+            75% {
+                transform: rotate(4deg);
+            }
+        }
+
+        .envelope {
+            width: 200px;
+            height: 280px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .envelope-wrapper.flipped .envelope {
+            transform: rotateY(180deg);
+        }
+
+        .envelope-front,
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===== ENVELOPE FRONT ===== */
+        .envelope-front {
+            background: linear-gradient(170deg, #e63946 0%, #c0392b 40%, #a93226 100%);
+            border: 3px solid #d4a017;
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                0 0 15px rgba(212, 160, 23, 0.3);
+            overflow: hidden;
+        }
+
+        .envelope-front::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(180deg, rgba(212, 160, 23, 0.3) 0%, transparent 100%);
+            border-bottom: 2px solid rgba(212, 160, 23, 0.4);
+        }
+
+        .envelope-front::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            border: 1.5px solid rgba(212, 160, 23, 0.25);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
+        .envelope-symbol {
+            font-size: 4.5rem;
+            color: #FFD700;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .envelope-label {
+            color: #FFD700;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Gold corner ornaments */
+        .corner-ornament {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-color: rgba(212, 160, 23, 0.5);
+            border-style: solid;
+            z-index: 1;
+        }
+
+        .corner-ornament.tl {
+            top: 15px;
+            left: 15px;
+            border-width: 2px 0 0 2px;
+            border-radius: 4px 0 0 0;
+        }
+
+        .corner-ornament.tr {
+            top: 15px;
+            right: 15px;
+            border-width: 2px 2px 0 0;
+            border-radius: 0 4px 0 0;
+        }
+
+        .corner-ornament.bl {
+            bottom: 15px;
+            left: 15px;
+            border-width: 0 0 2px 2px;
+            border-radius: 0 0 0 4px;
+        }
+
+        .corner-ornament.br {
+            bottom: 15px;
+            right: 15px;
+            border-width: 0 2px 2px 0;
+            border-radius: 0 0 4px 0;
+        }
+
+        /* ===== ENVELOPE BACK ===== */
+        .envelope-back {
+            background: linear-gradient(170deg, #FFD700 0%, #f0c040 40%, #d4a017 100%);
+            border: 3px solid #c0392b;
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.35),
+                0 0 30px rgba(255, 215, 0, 0.4);
+            transform: rotateY(180deg);
+        }
+
+        .prize-amount {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #8B0000;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+            animation: prizeReveal 0.6s ease-out;
+        }
+
+        .prize-label {
+            color: #a93226;
+            font-size: 1rem;
+            margin-top: 8px;
+            letter-spacing: 2px;
+        }
+
+        .prize-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes prizeReveal {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+
+            60% {
+                transform: scale(1.15);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* ===== RESULT MESSAGE ===== */
+        .result-message {
+            margin-top: 35px;
+            font-size: 1.5rem;
+            color: #FFD700;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .result-message.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== DRAW AGAIN BUTTON ===== */
+        .draw-again-btn {
+            margin-top: 25px;
+            padding: 14px 40px;
+            font-family: 'Noto Serif', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #8B0000;
+            background: linear-gradient(135deg, #FFD700 0%, #f0c040 100%);
+            border: 2px solid #d4a017;
+            border-radius: 50px;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .draw-again-btn.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .draw-again-btn:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 6px 25px rgba(255, 215, 0, 0.5);
+            background: linear-gradient(135deg, #ffe44d 0%, #FFD700 100%);
+        }
+
+        .draw-again-btn:active {
+            transform: translateY(0) !important;
+        }
+
+        /* ===== CONFETTI ===== */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            top: -20px;
+            width: 10px;
+            height: 10px;
+            opacity: 0;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                top: -5%;
+                opacity: 1;
+                transform: rotate(0deg) scale(1);
+            }
+
+            85% {
+                opacity: 1;
+            }
+
+            100% {
+                top: 105%;
+                opacity: 0;
+                transform: rotate(720deg) scale(0.5);
+            }
+        }
+
+        /* ===== MUSIC CONTROL ===== */
+        .music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(139, 0, 0, 0.7);
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            color: #FFD700;
+            font-size: 1.4rem;
+            cursor: pointer;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .music-btn:hover {
+            background: rgba(139, 0, 0, 0.9);
+            transform: scale(1.1);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 700px) {
+            .title {
+                font-size: 2.2rem;
+            }
+
+            .envelopes {
+                gap: 20px;
+            }
+
+            .envelope {
+                width: 150px;
+                height: 210px;
+            }
+
+            .envelope-symbol {
+                font-size: 3.2rem;
+            }
+
+            .prize-amount {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* ===== GOLD SPARKLE FOR $50 ===== */
+        .envelope-wrapper.jackpot .envelope-back {
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.35),
+                0 0 50px rgba(255, 215, 0, 0.6),
+                0 0 100px rgba(255, 215, 0, 0.3);
+            animation: jackpotGlow 1.5s ease-in-out infinite;
+        }
+
+        @keyframes jackpotGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), 0 0 50px rgba(255, 215, 0, 0.6), 0 0 100px rgba(255, 215, 0, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), 0 0 80px rgba(255, 215, 0, 0.8), 0 0 150px rgba(255, 215, 0, 0.5);
+            }
+        }
+
+        /* ===== ENTER ANIMATION ===== */
+        .envelope-wrapper {
+            opacity: 0;
+            transform: translateY(40px);
+            animation: slideIn 0.6s ease-out forwards;
+        }
+
+        .envelope-wrapper:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .envelope-wrapper:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .envelope-wrapper:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Decorations -->
+    <div class="lantern">🏮</div>
+    <div class="lantern">🏮</div>
+    <div class="lantern">🏮</div>
+    <div class="lantern">🏮</div>
+    <div class="lantern">🏮</div>
+    <div class="lantern">🏮</div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+
+    <div class="container">
+        <h1 class="title">Chúc Mừng Năm Mới</h1>
+        <p class="subtitle" style="margin-top: -5px; font-size: 1.3rem; letter-spacing: 3px;">🐴 Mừng Tết Bính Ngọ 2026
+            🐴</p>
+
+        <p class="instruction" id="instruction">🧧 Chọn một phong bì để nhận lì xì may mắn!</p>
+
+        <div class="envelopes" id="envelopes">
+            <div class="envelope-wrapper" data-index="0" onclick="pickEnvelope(this)">
+                <div class="envelope">
+                    <div class="envelope-front">
+                        <div class="corner-ornament tl"></div>
+                        <div class="corner-ornament tr"></div>
+                        <div class="corner-ornament bl"></div>
+                        <div class="corner-ornament br"></div>
+                        <div class="envelope-symbol">福</div>
+                        <div class="envelope-label">Lì Xì</div>
+                    </div>
+                    <div class="envelope-back">
+                        <div class="prize-emoji" id="emoji-0"></div>
+                        <div class="prize-amount" id="prize-0"></div>
+                        <div class="prize-label">LUCKY MONEY</div>
+                    </div>
+                </div>
+            </div>
+            <div class="envelope-wrapper" data-index="1" onclick="pickEnvelope(this)">
+                <div class="envelope">
+                    <div class="envelope-front">
+                        <div class="corner-ornament tl"></div>
+                        <div class="corner-ornament tr"></div>
+                        <div class="corner-ornament bl"></div>
+                        <div class="corner-ornament br"></div>
+                        <div class="envelope-symbol">祿</div>
+                        <div class="envelope-label">Lì Xì</div>
+                    </div>
+                    <div class="envelope-back">
+                        <div class="prize-emoji" id="emoji-1"></div>
+                        <div class="prize-amount" id="prize-1"></div>
+                        <div class="prize-label">LUCKY MONEY</div>
+                    </div>
+                </div>
+            </div>
+            <div class="envelope-wrapper" data-index="2" onclick="pickEnvelope(this)">
+                <div class="envelope">
+                    <div class="envelope-front">
+                        <div class="corner-ornament tl"></div>
+                        <div class="corner-ornament tr"></div>
+                        <div class="corner-ornament bl"></div>
+                        <div class="corner-ornament br"></div>
+                        <div class="envelope-symbol">壽</div>
+                        <div class="envelope-label">Lì Xì</div>
+                    </div>
+                    <div class="envelope-back">
+                        <div class="prize-emoji" id="emoji-2"></div>
+                        <div class="prize-amount" id="prize-2"></div>
+                        <div class="prize-label">LUCKY MONEY</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-message" id="resultMessage"></div>
+        <button class="draw-again-btn" id="drawAgainBtn" onclick="resetGame()">🧧 Lì Xì Lần Nữa</button>
+    </div>
+
+    <!-- Confetti container -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <!-- Music toggle -->
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Bật/tắt nhạc">🔇</button>
+
+    <!-- Audio: Vietnamese Tet music -->
+    <audio id="bgMusic" loop preload="auto">
+        <source
+            src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/ccCommunity/Nctrnm/Asian_Vibes/Nctrnm_-_05_-_Lunar_New_Year.mp3"
+            type="audio/mpeg">
+    </audio>
+    <audio id="openSound" preload="auto">
+        <source src="https://cdn.freesound.org/previews/270/270304_5123851-lq.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // ===== GAME STATE =====
+        // Weighted prizes: $5 (60%), $10 (30%), $50 (10%)
+        const prizeTable = [
+            { amount: 5, weight: 60 },
+            { amount: 10, weight: 30 },
+            { amount: 50, weight: 10 }
+        ];
+        let assignedPrizes = [];
+        let drawn = false;
+
+        // ===== INIT =====
+        function initGame() {
+            assignedPrizes = [];
+            for (let i = 0; i < 3; i++) {
+                const amount = pickWeightedPrize();
+                assignedPrizes.push(amount);
+                document.getElementById(`prize-${i}`).textContent = `$${amount}`;
+                document.getElementById(`emoji-${i}`).textContent = getEmoji(amount);
+            }
+        }
+
+        function pickWeightedPrize() {
+            const totalWeight = prizeTable.reduce((sum, p) => sum + p.weight, 0);
+            let rand = Math.random() * totalWeight;
+            for (const prize of prizeTable) {
+                rand -= prize.weight;
+                if (rand <= 0) return prize.amount;
+            }
+            return prizeTable[0].amount;
+        }
+
+        function getEmoji(amount) {
+            if (amount === 50) return '🎉';
+            if (amount === 10) return '🧧';
+            return '💰';
+        }
+
+        // ===== PICK ENVELOPE =====
+        function pickEnvelope(wrapper) {
+            if (drawn) return;
+            drawn = true;
+
+            const index = parseInt(wrapper.dataset.index);
+            const amount = assignedPrizes[index];
+
+            // Play open sound
+            playOpenSound();
+
+            // Start music if not already playing
+            startMusic();
+
+            // Flip the chosen envelope
+            wrapper.classList.add('flipped');
+
+            // Dim the others
+            const allWrappers = document.querySelectorAll('.envelope-wrapper');
+            allWrappers.forEach((w, i) => {
+                if (i !== index) {
+                    w.classList.add('dimmed', 'disabled');
+                } else {
+                    w.classList.add('disabled');
+                }
+            });
+
+            // Hide instruction
+            document.getElementById('instruction').classList.add('hidden');
+
+            // Show result after flip animation
+            setTimeout(() => {
+                const messages = getResultMessage(amount);
+                document.getElementById('resultMessage').textContent = messages;
+                document.getElementById('resultMessage').classList.add('visible');
+                document.getElementById('drawAgainBtn').classList.add('visible');
+
+                // Confetti!
+                if (amount === 50) {
+                    wrapper.classList.add('jackpot');
+                    launchConfetti(80);
+                } else if (amount === 10) {
+                    launchConfetti(40);
+                } else {
+                    launchConfetti(20);
+                }
+            }, 900);
+        }
+
+        function getResultMessage(amount) {
+            if (amount === 50) return '🎊 Chúc mừng! Bạn nhận được $50! Đại phát tài! 🎊';
+            if (amount === 10) return '🧧 Tuyệt vời! Bạn nhận được $10! Năm mới phát tài!';
+            return '💰 Bạn nhận được $5! Chúc may mắn!';
+        }
+
+        // ===== CONFETTI =====
+        function launchConfetti(count) {
+            const container = document.getElementById('confettiContainer');
+            const colors = ['#FFD700', '#e63946', '#ff69b4', '#ff6b6b', '#ffd166', '#fff', '#f0c040'];
+
+            for (let i = 0; i < count; i++) {
+                const piece = document.createElement('div');
+                piece.classList.add('confetti-piece');
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.width = (Math.random() * 8 + 5) + 'px';
+                piece.style.height = (Math.random() * 8 + 5) + 'px';
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                piece.style.animationDelay = (Math.random() * 1.5) + 's';
+                container.appendChild(piece);
+
+                // Cleanup
+                setTimeout(() => piece.remove(), 5000);
+            }
+        }
+
+        // ===== RESET =====
+        function resetGame() {
+            drawn = false;
+            const allWrappers = document.querySelectorAll('.envelope-wrapper');
+            allWrappers.forEach(w => {
+                w.classList.remove('flipped', 'dimmed', 'disabled', 'jackpot');
+                // Reset slideIn animation
+                w.style.animation = 'none';
+                w.offsetHeight; // Force reflow
+                w.style.animation = '';
+            });
+
+            document.getElementById('resultMessage').classList.remove('visible');
+            document.getElementById('resultMessage').textContent = '';
+            document.getElementById('drawAgainBtn').classList.remove('visible');
+            document.getElementById('instruction').classList.remove('hidden');
+
+            // Clear confetti
+            document.getElementById('confettiContainer').innerHTML = '';
+
+            // Re-shuffle
+            initGame();
+        }
+
+        // ===== AUDIO =====
+        let musicPlaying = false;
+        const bgMusic = document.getElementById('bgMusic');
+        const openSound = document.getElementById('openSound');
+        const musicBtn = document.getElementById('musicBtn');
+
+        bgMusic.volume = 0.3;
+        openSound.volume = 0.6;
+
+        function startMusic() {
+            if (!musicPlaying) {
+                bgMusic.play().then(() => {
+                    musicPlaying = true;
+                    musicBtn.textContent = '🔊';
+                }).catch(() => {
+                    // Autoplay blocked — that's okay
+                });
+            }
+        }
+
+        function toggleMusic() {
+            if (musicPlaying) {
+                bgMusic.pause();
+                musicPlaying = false;
+                musicBtn.textContent = '🔇';
+            } else {
+                bgMusic.play().then(() => {
+                    musicPlaying = true;
+                    musicBtn.textContent = '🔊';
+                }).catch(() => { });
+            }
+        }
+
+        function playOpenSound() {
+            openSound.currentTime = 0;
+            openSound.play().catch(() => { });
+        }
+
+        // ===== START =====
+        initGame();
+    </script>
+</body>
+
+</html>
